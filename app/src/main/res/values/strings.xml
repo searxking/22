@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">SEARX</string>
+    <string name="app_tagline">Offline Calculator &amp; Unit Converter</string>
+    <string name="nav_calculator">Calculator</string>
+    <string name="nav_converter">Converter</string>
+    <string name="nav_utilities">Tools</string>
+    <string name="action_toggle_theme">Toggle color theme</string>
+    <string name="action_privacy_info">Privacy policy and app info</string>
+    <string name="action_close">Close</string>
+    <string name="privacy_title">Privacy Policy &amp; App Info</string>
+    <string name="privacy_badge">100% Offline • Zero Permissions</string>
+    <string name="privacy_summary">SEARX operates completely offline on your device. It does not collect, transmit, store on external servers, or share any personal data, usage analytics, or device identifiers.</string>
+    <string name="privacy_local_storage">Calculation history and theme preferences are stored strictly locally on your device and can be cleared anytime inside the app.</string>
+    <string name="privacy_contact_label">Developer Contact</string>
+    <string name="privacy_contact_email">searxking@gmail.com</string>
+    <string name="copied_to_clipboard">Copied to clipboard</string>
+</resources>

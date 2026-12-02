@@ -1,0 +1,6 @@
+{
+  "name": "SEARX",
+  "description": "Lightweight offline calculator, unit converter, and daily utility suite built for clean Play Store publishing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

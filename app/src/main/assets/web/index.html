@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SEARX</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-container">
+    <!-- CALCULATOR VIEW -->
+    <section id="view-calculator" class="view active" aria-label="Calculator">
+      <div class="calc-toolbar">
+        <div class="toolbar-group">
+          <button id="btn-angle-mode" class="chip-btn" type="button" aria-label="Toggle degrees or radians">DEG</button>
+          <button id="btn-sci-toggle" class="chip-btn" type="button" aria-expanded="false">SCI</button>
+        </div>
+        <button id="btn-history-open" class="chip-btn" type="button" aria-label="Open calculation history">
+          <span>History</span>
+          <span id="history-badge" class="badge hidden">0</span>
+        </button>
+      </div>
+
+      <div class="calc-display-card">
+        <div class="calc-expression-row">
+          <div id="calc-expression" class="calc-expression" aria-live="polite">0</div>
+        </div>
+        <div class="calc-result-row">
+          <button id="btn-copy-calc" class="icon-mini-btn" type="button" title="Copy result" aria-label="Copy calculation result">Copy</button>
+          <div id="calc-preview" class="calc-preview" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div id="sci-panel" class="sci-grid hidden" aria-label="Scientific functions">
+        <button class="key key-sci" data-action="fn" data-val="sin(">sin</button>
+        <button class="key key-sci" data-action="fn" data-val="cos(">cos</button>
+        <button class="key key-sci" data-action="fn" data-val="tan(">tan</button>
+        <button class="key key-sci" data-action="fn" data-val="sqrt(">√</button>
+        <button class="key key-sci" data-action="op" data-val="^2">x²</button>
+
+        <button class="key key-sci" data-action="fn" data-val="log(">log</button>
+        <button class="key key-sci" data-action="fn" data-val="ln(">ln</button>
+        <button class="key key-sci" data-action="op" data-val="^">xʸ</button>
+        <button class="key key-sci" data-action="const" data-val="pi">π</button>
+        <button class="key key-sci" data-action="const" data-val="e">e</button>
+      </div>
+
+      <div class="keypad-grid" role="group" aria-label="Calculator keypad">
+        <button class="key key-danger" data-action="clear">AC</button>
+        <button class="key key-op" data-action="paren">()</button>
+        <button class="key key-op" data-action="op" data-val="%">%</button>
+        <button class="key key-accent-op" data-action="op" data-val="/">÷</button>
+
+        <button class="key" data-action="digit" data-val="7">7</button>
+        <button class="key" data-action="digit" data-val="8">8</button>
+        <button class="key" data-action="digit" data-val="9">9</button>
+        <button class="key key-accent-op" data-action="op" data-val="*">×</button>
+
+        <button class="key" data-action="digit" data-val="4">4</button>
+        <button class="key" data-action="digit" data-val="5">5</button>
+        <button class="key" data-action="digit" data-val="6">6</button>
+        <button class="key key-accent-op" data-action="op" data-val="-">−</button>
+
+        <button class="key" data-action="digit" data-val="1">1</button>
+        <button class="key" data-action="digit" data-val="2">2</button>
+        <button class="key" data-action="digit" data-val="3">3</button>
+        <button class="key key-accent-op" data-action="op" data-val="+">+</button>
+
+        <button class="key" data-action="negate">±</button>
+        <button class="key" data-action="digit" data-val="0">0</button>
+        <button class="key" data-action="dot">.</button>
+        <button class="key key-op" data-action="backspace" aria-label="Backspace">⌫</button>
+      </div>
+      <button class="key-equals-bar" data-action="equals" aria-label="Calculate result">=</button>
+    </section>
+
+    <!-- UNIT CONVERTER VIEW -->
+    <section id="view-converter" class="view" aria-label="Unit Converter">
+      <div id="converter-categories" class="category-strip" role="tablist" aria-label="Conversion categories"></div>
+
+      <div class="converter-stack">
+        <div class="card converter-card">
+          <div class="card-header-row">
+            <label for="conv-from-select" class="field-label">From</label>
+            <select id="conv-from-select" class="unit-select" aria-label="Source unit"></select>
+          </div>
+          <input id="conv-from-input" class="conv-number-input" type="text" inputmode="decimal" value="1" placeholder="0" aria-label="Value to convert" />
+        </div>
+
+        <div class="swap-row">
+          <button id="btn-swap-units" class="swap-btn" type="button" aria-label="Swap units">⇅ Swap</button>
+        </div>
+
+        <div class="card converter-card">
+          <div class="card-header-row">
+            <label for="conv-to-select" class="field-label">To</label>
+            <select id="conv-to-select" class="unit-select" aria-label="Target unit"></select>
+          </div>
+          <div class="conv-result-row">
+            <input id="conv-to-input" class="conv-number-input result-input" type="text" inputmode="decimal" value="" placeholder="0" aria-label="Converted value" />
+            <button id="btn-copy-conv" class="chip-btn" type="button">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card all-units-card">
+        <div class="section-subtitle">All Units Comparison</div>
+        <div id="conv-all-list" class="all-units-grid"></div>
+      </div>
+    </section>
+
+    <!-- DAILY UTILITY TOOLS VIEW -->
+    <section id="view-utilities" class="view" aria-label="Utility Tools">
+      <div class="category-strip" role="tablist" aria-label="Utility tools">
+        <button class="cat-pill active" data-util="discount" type="button">Discount &amp; Tax</button>
+        <button class="cat-pill" data-util="tip" type="button">Tip &amp; Split</button>
+        <button class="cat-pill" data-util="bmi" type="button">BMI Check</button>
+        <button class="cat-pill" data-util="age" type="button">Age &amp; Date</button>
+      </div>
+
+      <!-- 1. Discount & Tax -->
+      <div id="util-discount" class="util-panel active">
+        <div class="card">
+          <h2 class="panel-title">Discount &amp; Sales Tax</h2>
+          <div class="form-grid">
+            <div class="input-group">
+              <label for="disc-price">Original Price</label>
+              <input id="disc-price" type="number" inputmode="decimal" min="0" step="any" value="100" />
+            </div>
+            <div class="input-group">
+              <label for="disc-percent">Discount (%)</label>
+              <input id="disc-percent" type="number" inputmode="decimal" min="0" max="100" step="any" value="20" />
+            </div>
+            <div class="input-group">
+              <label for="disc-tax">Sales Tax (%)</label>
+              <input id="disc-tax" type="number" inputmode="decimal" min="0" max="100" step="any" value="0" />
+            </div>
+          </div>
+          <div class="summary-grid">
+            <div class="stat-box highlight">
+              <span class="stat-label">Final Price</span>
+              <span id="disc-final" class="stat-value">80.00</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">You Save</span>
+              <span id="disc-saved" class="stat-value">20.00</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Tax Added</span>
+              <span id="disc-tax-amt" class="stat-value">0.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Tip & Split Bill -->
+      <div id="util-tip" class="util-panel">
+        <div class="card">
+          <h2 class="panel-title">Tip &amp; Bill Splitter</h2>
+          <div class="form-grid">
+            <div class="input-group">
+              <label for="tip-bill">Bill Amount</label>
+              <input id="tip-bill" type="number" inputmode="decimal" min="0" step="any" value="120" />
+            </div>
+            <div class="input-group">
+              <label for="tip-percent">Tip (%)</label>
+              <input id="tip-percent" type="number" inputmode="decimal" min="0" step="any" value="15" />
+            </div>
+          </div>
+          <div class="preset-row">
+            <button class="chip-btn tip-preset" data-tip="10" type="button">10%</button>
+            <button class="chip-btn tip-preset" data-tip="15" type="button">15%</button>
+            <button class="chip-btn tip-preset" data-tip="18" type="button">18%</button>
+            <button class="chip-btn tip-preset" data-tip="20" type="button">20%</button>
+          </div>
+          <div class="stepper-row">
+            <span class="field-label">Split Between</span>
+            <div class="stepper">
+              <button id="tip-people-minus" class="chip-btn" type="button" aria-label="Decrease people">−</button>
+              <span id="tip-people-val" class="stepper-val">2</span>
+              <button id="tip-people-plus" class="chip-btn" type="button" aria-label="Increase people">+</button>
+            </div>
+          </div>
+          <div class="summary-grid">
+            <div class="stat-box highlight">
+              <span class="stat-label">Per Person</span>
+              <span id="tip-per-person" class="stat-value">69.00</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Total Tip</span>
+              <span id="tip-total-tip" class="stat-value">18.00</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Total Bill</span>
+              <span id="tip-grand-total" class="stat-value">138.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. BMI Calculator -->
+      <div id="util-bmi" class="util-panel">
+        <div class="card">
+          <div class="card-header-row">
+            <h2 class="panel-title">BMI Calculator</h2>
+            <div class="segmented">
+              <button id="bmi-unit-metric" class="seg-btn active" type="button">Metric</button>
+              <button id="bmi-unit-imperial" class="seg-btn" type="button">Imperial</button>
+            </div>
+          </div>
+          <div id="bmi-metric-fields" class="form-grid">
+            <div class="input-group">
+              <label for="bmi-cm">Height (cm)</label>
+              <input id="bmi-cm" type="number" inputmode="decimal" min="30" max="280" value="175" />
+            </div>
+            <div class="input-group">
+              <label for="bmi-kg">Weight (kg)</label>
+              <input id="bmi-kg" type="number" inputmode="decimal" min="10" max="400" value="70" />
+            </div>
+          </div>
+          <div id="bmi-imperial-fields" class="form-grid hidden">
+            <div class="input-group">
+              <label for="bmi-ft">Feet</label>
+              <input id="bmi-ft" type="number" inputmode="numeric" min="1" max="8" value="5" />
+            </div>
+            <div class="input-group">
+              <label for="bmi-in">Inches</label>
+              <input id="bmi-in" type="number" inputmode="decimal" min="0" max="11.9" value="9" />
+            </div>
+            <div class="input-group">
+              <label for="bmi-lbs">Weight (lbs)</label>
+              <input id="bmi-lbs" type="number" inputmode="decimal" min="20" max="800" value="154" />
+            </div>
+          </div>
+          <div class="summary-grid">
+            <div class="stat-box highlight">
+              <span class="stat-label">Your BMI</span>
+              <span id="bmi-score" class="stat-value">22.9</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Category</span>
+              <span id="bmi-category" class="stat-badge normal">Normal</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Healthy Range</span>
+              <span id="bmi-range" class="stat-value-sm">56.7 - 76.3 kg</span>
+            </div>
+          </div>
+          <p class="helper-note">For informational awareness only; not medical advice.</p>
+        </div>
+      </div>
+
+      <!-- 4. Age & Date Calculator -->
+      <div id="util-age" class="util-panel">
+        <div class="card">
+          <h2 class="panel-title">Age &amp; Date Calculator</h2>
+          <div class="form-grid">
+            <div class="input-group">
+              <label for="age-dob">Date of Birth</label>
+              <input id="age-dob" type="date" value="2000-01-01" />
+            </div>
+            <div class="input-group">
+              <label for="age-target">Calculate As Of</label>
+              <input id="age-target" type="date" />
+            </div>
+          </div>
+          <div class="summary-grid">
+            <div class="stat-box highlight wide">
+              <span class="stat-label">Exact Age</span>
+              <span id="age-exact" class="stat-value">—</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Total Days</span>
+              <span id="age-days" class="stat-value">—</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Next Birthday</span>
+              <span id="age-next" class="stat-value">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- HISTORY MODAL OVERLAY -->
+  <div id="history-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="history-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="history-modal-title">Calculation History</h2>
+        <div class="toolbar-group">
+          <button id="btn-history-clear" class="chip-btn danger-text" type="button">Clear</button>
+          <button id="btn-history-close" class="chip-btn" type="button">Done</button>
+        </div>
+      </div>
+      <div id="history-list" class="history-list"></div>
+    </div>
+  </div>
+
+  <div id="toast-banner" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
